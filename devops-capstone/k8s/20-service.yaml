@@ -1,0 +1,32 @@
+# The "slot" selector decides which colour receives live traffic.
+apiVersion: v1
+kind: Service
+metadata:
+  name: taskapp
+  namespace: devops-capstone
+  labels: {app: taskapp}
+spec:
+  selector: {app: taskapp, slot: blue}
+  ports:
+    - {name: http, port: 80, targetPort: http}
+---
+# Always points to green - used for smoke tests before switching traffic.
+apiVersion: v1
+kind: Service
+metadata:
+  name: taskapp-green-preview
+  namespace: devops-capstone
+spec:
+  selector: {app: taskapp, slot: green}
+  ports:
+    - {name: http, port: 80, targetPort: http}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: taskapp-blue-preview
+  namespace: devops-capstone
+spec:
+  selector: {app: taskapp, slot: blue}
+  ports:
+    - {name: http, port: 80, targetPort: http}

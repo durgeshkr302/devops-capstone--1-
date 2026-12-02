@@ -1,0 +1,33 @@
+# Requires kube-prometheus-stack (installed by Terraform).
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: taskapp
+  namespace: devops-capstone
+  labels: {release: kube-prometheus-stack}
+spec:
+  selector:
+    matchLabels: {app: taskapp}
+  endpoints:
+    - {port: http, path: /metrics, interval: 15s}
+---
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: taskapp-alerts
+  namespace: devops-capstone
+  labels: {release: kube-prometheus-stack}
+spec:
+  groups:
+    - name: taskapp
+      rules:
+        - alert: TaskAppHighErrorRate
+          expr: sum(rate(http_requests_total{status=~"5.."}[5m])) / sum(rate(http_requests_total[5m])) > 0.05
+          for: 2m
+          labels: {severity: warning}
+          annotations: {summary: "5xx error rate above 5%"}
+        - alert: TaskAppPodsNotReady
+          expr: kube_deployment_status_replicas_available{namespace="devops-capstone"} < 1
+          for: 2m
+          labels: {severity: critical}
+          annotations: {summary: "No available replicas"}

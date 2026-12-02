@@ -1,0 +1,14 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: taskapp-allow-ingress-and-monitoring
+  namespace: devops-capstone
+spec:
+  podSelector:
+    matchLabels: {app: taskapp}
+  policyTypes: [Ingress]
+  ingress:
+    - from:
+        - namespaceSelector: {}   # tighten to ingress-nginx / monitoring namespaces in production
+      ports:
+        - {protocol: TCP, port: 8000}

@@ -1,0 +1,15 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: taskapp
+  namespace: devops-capstone
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: taskapp.local
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service: {name: taskapp, port: {number: 80}}

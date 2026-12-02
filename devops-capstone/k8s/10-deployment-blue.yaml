@@ -1,0 +1,53 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: taskapp-blue
+  namespace: devops-capstone
+  labels: {app: taskapp, slot: blue}
+spec:
+  replicas: 2
+  strategy:
+    type: RollingUpdate
+    rollingUpdate: {maxSurge: 1, maxUnavailable: 0}
+  selector:
+    matchLabels: {app: taskapp, slot: blue}
+  template:
+    metadata:
+      labels: {app: taskapp, slot: blue}
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/port: "8000"
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+        - name: app
+          image: ghcr.io/durgeshkr302/devops-capstone:latest
+          ports: [{containerPort: 8000, name: http}]
+          env:
+            - {name: APP_SLOT, value: "blue"}
+            - {name: APP_VERSION, value: "latest"}
+          envFrom:
+            - configMapRef: {name: taskapp-config}
+            - secretRef: {name: taskapp-secret}
+          resources:
+            requests: {cpu: 100m, memory: 64Mi}
+            limits: {cpu: 300m, memory: 128Mi}
+          readinessProbe:
+            httpGet: {path: /ready, port: http}
+            initialDelaySeconds: 3
+            periodSeconds: 5
+          livenessProbe:
+            httpGet: {path: /health, port: http}
+            initialDelaySeconds: 10
+            periodSeconds: 10
+          volumeMounts:
+            - {name: tmp, mountPath: /tmp}
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: ["ALL"]}
+      volumes:
+        - {name: tmp, emptyDir: {}}

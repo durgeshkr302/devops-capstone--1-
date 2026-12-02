@@ -1,0 +1,4 @@
+{"ts": "2026-12-01T10:15:02", "level": "INFO", "msg": "request", "version": "sha-a1b2c3d", "slot": "blue", "method": "POST", "path": "/api/tasks", "status": 201, "duration_ms": 3.41, "request_id": "5c1e7f0a-8d62-4d0b-9f3a-1b6a2c9d4e10"}
+{"ts": "2026-12-01T10:15:04", "level": "INFO", "msg": "request", "version": "sha-a1b2c3d", "slot": "blue", "method": "GET", "path": "/api/tasks", "status": 200, "duration_ms": 1.12, "request_id": "e2b4a6c8-1f3d-4a7b-8c9e-0d1f2a3b4c5d"}
+{"ts": "2026-12-01T10:15:09", "level": "INFO", "msg": "request", "version": "sha-a1b2c3d", "slot": "blue", "method": "POST", "path": "/api/tasks", "status": 400, "duration_ms": 0.88, "request_id": "9a8b7c6d-5e4f-4321-a0b9-c8d7e6f5a4b3"}
+{"ts": "2026-12-01T10:20:41", "level": "INFO", "msg": "request", "version": "sha-e4f5a6b", "slot": "green", "method": "GET", "path": "/health", "status": 200, "duration_ms": 0.64, "request_id": "11111111-2222-4333-8444-555555555555"}

@@ -1,0 +1,4 @@
+(Replace this file with the real output copied from your GitHub Actions run.)
+test    ... flake8 OK, bandit OK, pytest 4 passed
+build   ... docker build OK, trivy: 0 CRITICAL, image pushed to ghcr.io
+deploy  ... active=blue idle=green -> smoke test OK -> traffic switched to green
